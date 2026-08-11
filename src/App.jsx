@@ -1,11 +1,13 @@
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { addTodo } from './features/todos/todoSlice'
 
 
 function App() {
     const [text, setText] = useState('')
-  const dispatch = useDispatch()
+
+    const dispatch = useDispatch()
+    const todos = useSelector((state) => state.todos.todos)
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center pt-16">
       <div className="w-full max-w-xl px-4">
@@ -37,48 +39,32 @@ function App() {
             </button>
         </div>
 
-        {/* Todos */}
-        <div className="space-y-3">
+       <div className="space-y-3">
+  {todos.map((todo) => (
+    <div
+      key={todo.id}
+      className="bg-white border rounded-lg px-4 py-3 flex items-center gap-3"
+    >
+      <input
+        type="checkbox"
+        checked={todo.completed}
+        readOnly
+      />
 
-          {/* Todo */}
-          <div className="bg-white border rounded-lg px-4 py-3 flex items-center gap-3">
+      <span className="flex-1">
+        {todo.text}
+      </span>
 
-            <input type="checkbox" />
+      <button className="text-blue-500 hover:text-blue-700">
+        Edit
+      </button>
 
-            <span className="flex-1">
-              Learn Redux
-            </span>
-
-            <button className="text-blue-500 hover:text-blue-700">
-              Edit
-            </button>
-
-            <button className="text-red-500 hover:text-red-700">
-              Delete
-            </button>
-
-          </div>
-
-          {/* Todo */}
-          <div className="bg-white border rounded-lg px-4 py-3 flex items-center gap-3">
-
-            <input type="checkbox" />
-
-            <span className="flex-1">
-              Build Todo App
-            </span>
-
-            <button className="text-blue-500 hover:text-blue-700">
-              Edit
-            </button>
-
-            <button className="text-red-500 hover:text-red-700">
-              Delete
-            </button>
-
-          </div>
-
-        </div>
+      <button className="text-red-500 hover:text-red-700">
+        Delete
+      </button>
+    </div>
+  ))}
+</div>
 
       </div>
     </div>
