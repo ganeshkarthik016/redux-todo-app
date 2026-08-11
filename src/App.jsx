@@ -20,12 +20,21 @@ function App() {
           <input
             type="text"
             placeholder="What needs to be done?"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
             className="flex-1 border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500"
           />
+          <button
+              onClick={() => {
+                if (text.trim() === '') return
 
-          <button className="bg-blue-500 text-white px-5 py-2 rounded-lg hover:bg-blue-600">
-            Add
-          </button>
+                dispatch(addTodo(text))
+                setText('')
+              }}
+              className="bg-blue-500 text-white px-5 py-2 rounded-lg hover:bg-blue-600"
+            >
+              Add
+            </button>
         </div>
 
         {/* Todos */}
