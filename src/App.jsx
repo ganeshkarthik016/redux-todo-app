@@ -1,4 +1,11 @@
+import { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { addTodo } from './features/todos/todoSlice'
+
+
 function App() {
+    const [text, setText] = useState('')
+  const dispatch = useDispatch()
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center pt-16">
       <div className="w-full max-w-xl px-4">
