@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { addTodo } from './features/todos/todoSlice'
+import {
+  addTodo,
+  deleteTodo,
+  toggleTodo,
+} from './features/todos/todoSlice'
 
 
 function App() {
