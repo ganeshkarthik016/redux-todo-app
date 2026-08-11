@@ -4,12 +4,14 @@ import {
   addTodo,
   removeTodo,
   toggleTodo,
-  
+  editTodo,
 } from './features/todos/todoSlice'
 
 
 function App() {
     const [text, setText] = useState('')
+    const [editingId, setEditingId] = useState(null)
+const [editingText, setEditingText] = useState('')
 
     const dispatch = useDispatch()
     const todos = useSelector((state) => state.todos.todos)
@@ -64,9 +66,45 @@ function App() {
   {todo.text}
 </span>
 
-      <button className="text-blue-500 hover:text-blue-700">
-        Edit
-      </button>
+      {editingId === todo.id ? (
+  <>
+    <input
+      value={editingText}
+      onChange={(e) => setEditingText(e.target.value)}
+      className="flex-1 border border-gray-300 rounded px-2 py-1"
+      autoFocus
+    />
+
+    <button
+      onClick={() => {
+        if (editingText.trim() === '') return
+
+        dispatch(
+          editTodo({
+            id: todo.id,
+            text: editingText,
+          })
+        )
+
+        setEditingId(null)
+        setEditingText('')
+      }}
+      className="text-green-600 hover:text-green-700"
+    >
+      Save
+    </button>
+  </>
+) : (
+  <button
+    onClick={() => {
+      setEditingId(todo.id)
+      setEditingText(todo.text)
+    }}
+    className="text-blue-500 hover:text-blue-700"
+  >
+    Edit
+  </button>
+)}
 
       <button onClick={() => dispatch(removeTodo(todo.id))} className="text-red-500 hover:text-red-700">
         Delete
