@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   addTodo,
-  deleteTodo,
+  removeTodo,
   toggleTodo,
+  
 } from './features/todos/todoSlice'
 
 
@@ -49,21 +50,25 @@ function App() {
       key={todo.id}
       className="bg-white border rounded-lg px-4 py-3 flex items-center gap-3"
     >
-      <input
-        type="checkbox"
-        checked={todo.completed}
-        readOnly
-      />
+    <input
+      type="checkbox"
+      checked={todo.completed}
+      onChange={() => dispatch(toggleTodo(todo.id))}
+    />
 
-      <span className="flex-1">
-        {todo.text}
-      </span>
+<span
+  className={`flex-1 ${
+    todo.completed ? 'line-through text-gray-400' : ''
+  }`}
+>
+  {todo.text}
+</span>
 
       <button className="text-blue-500 hover:text-blue-700">
         Edit
       </button>
 
-      <button className="text-red-500 hover:text-red-700">
+      <button onClick={() => dispatch(removeTodo(todo.id))} className="text-red-500 hover:text-red-700">
         Delete
       </button>
     </div>
